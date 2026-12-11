@@ -1,4 +1,4 @@
-﻿#root {
+#root {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 6%;
@@ -563,3 +563,156 @@ nav {
     font-size: 23px;
   }
 }
+
+/* Engineering project catalogue */
+
+.project-entry {
+  display: grid;
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-number {
+  display: block;
+  font-family: var(--heading);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.project-details h3 {
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.project-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.project-achievement {
+  font-size: 15px;
+  color: var(--accent);
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.project-details .technology {
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+.repository-link {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.additional-work {
+  padding: 48px 0 16px;
+}
+
+.additional-work > h3 {
+  font-size: 38px;
+  margin: 14px 0 26px;
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 32px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+.archive-entry h4 {
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.archive-entry p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.archive-entry .technology {
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.archive-entry > a {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.additional-work > .repository-link {
+  margin-top: 24px;
+}
+
+@media (max-width: 850px) {
+  .project-entry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 36px 0;
+  }
+
+  .project-index {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .project-number {
+    font-size: 36px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .archive-entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Unified technical showcases */
+.case-project { padding: 48px 0; border-top: 1px solid var(--line); }
+.case-overview { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: center; }
+.case-reversed .case-copy { grid-column: 2; grid-row: 1; }
+.case-reversed .case-visual { grid-column: 1; grid-row: 1; }
+.case-copy h3 { font-size: clamp(36px,4vw,56px); line-height: 1.08; margin: 18px 0; }
+.case-description { color: var(--muted); line-height: 1.8; }
+.case-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 20px 0; margin: 24px 0; border-block: 1px solid var(--line); }
+.case-metrics dt { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.case-metrics dd { font-family: var(--heading); font-size: clamp(21px,2.4vw,34px); color: var(--accent); margin: 8px 0 0; overflow-wrap: anywhere; }
+.case-copy .technology { margin: 18px 0; }
+.case-copy .project-links { flex-wrap: wrap; }
+.case-project figure { margin: 0; min-width: 0; }
+.case-project img { width: 100%; border: 1px solid var(--line); }
+.case-project figcaption { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 10px; }
+.case-study { margin-top: 30px; border-top: 1px solid var(--line); }
+.case-study summary { cursor: pointer; color: var(--accent); padding-top: 18px; font-weight: 500; }
+.case-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; padding-top: 28px; }
+.case-details h4 { font-family: var(--heading); font-weight: 400; font-size: 26px; margin: 0 0 12px; }
+.case-details p, .case-details li { color: var(--muted); line-height: 1.75; font-size: 15px; }
+.case-details p + h4 { margin-top: 24px; }
+.case-details ul { padding-left: 20px; margin: 0; }
+.case-details li { margin-bottom: 8px; }
+.case-architecture { padding: 24px; background: #eae8e0; border: 1px solid var(--line); }
+.case-architecture figcaption { text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin: 0 0 16px; }
+.case-architecture ol { margin: 0; padding-left: 26px; }
+.case-architecture li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.case-architecture li:last-child { border-bottom: 0; }
+@media (max-width: 850px) { .case-overview, .case-details { grid-template-columns: 1fr; gap: 28px; } .case-reversed .case-copy, .case-reversed .case-visual { grid-column: auto; grid-row: auto; } .case-project { padding: 36px 0; } }
