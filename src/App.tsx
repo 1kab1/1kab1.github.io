@@ -8,17 +8,18 @@ function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className="site-header">
-        <a className="wordmark" href="#">Kabeer<span>.</span></a>
+      <header id="top" className="site-header">
+        <a className="wordmark" href="#top" aria-label="Portfolio home">Kabeer<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
-          <a href="#about">About</a>
+          <a href="#about">Expertise</a>
           <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero">
           <p className="eyebrow">
             Cloud / Machine Learning / Software Engineering
@@ -35,8 +36,8 @@ function App() {
 
             <div className="hero-links">
               <a href="#work">Explore selected work</a>
-              <a href={profile.github}>GitHub</a>
-              <a href={profile.linkedin}>LinkedIn</a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
           </div>
         </section>
@@ -93,8 +94,8 @@ function App() {
 
           <div className="contact-links">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.linkedin}>LinkedIn</a>
-            <a href={profile.github}>GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
 
           <p className="contact-location">{profile.location}</p>
@@ -103,7 +104,7 @@ function App() {
 
       <footer>
         <span>2026 / {profile.name}</span>
-        <a href="#">Back to top</a>
+        <a href="#top">Back to top</a>
       </footer>
     </>
   )
