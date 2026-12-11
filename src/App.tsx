@@ -9,7 +9,7 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header id="top" className="site-header">
-        <a className="wordmark" href="#top" aria-label="Portfolio home">Kabeer<span>.</span></a>
+        <a className="wordmark" href="#top" aria-label="Kabeer. Portfolio home">Kabeer<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#about">Expertise</a>
