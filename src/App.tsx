@@ -1,4 +1,6 @@
 ﻿import './App.css'
+import { profile, expertise } from './data/profile'
+import ProfessionalBackground from './components/ProfessionalBackground'
 
 function App() {
   return (
@@ -6,10 +8,11 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header className="site-header">
-        <a className="wordmark" href="#">1kab1<span>.</span></a>
+        <a className="wordmark" href="#">Kabeer<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#about">About</a>
+          <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -20,21 +23,19 @@ function App() {
             Cloud / Machine Learning / Software Engineering
           </p>
 
-          <h1>
-            From infrastructure<br />
-            to intelligence.
-          </h1>
+          <h1>Kabeer Altamash<br />Mahboob</h1>
+
+          <p className="hero-specialization">
+            Cloud engineering, machine learning and data analytics.
+          </p>
 
           <div className="hero-bottom">
-            <p className="intro">
-              Exploring the intersection of cloud infrastructure,
-              machine learning and software engineering through
-              practical, tested and documented systems.
-            </p>
+            <p className="intro">{profile.introduction}</p>
 
             <div className="hero-links">
               <a href="#work">Explore selected work</a>
-              <a href="https://github.com/1kab1">GitHub profile</a>
+              <a href={profile.github}>GitHub</a>
+              <a href={profile.linkedin}>LinkedIn</a>
             </div>
           </div>
         </section>
@@ -108,7 +109,7 @@ function App() {
               <h3>MiniLang</h3>
               <p>
                 A custom programming language interpreter built
-                with C++17, supported by automated tests and
+                with C++17, supported by 16 automated tests and
                 multi-platform continuous integration.
               </p>
               <p className="technology">
@@ -123,48 +124,54 @@ function App() {
 
         <section id="about" className="about-section">
           <div>
-            <p className="eyebrow">02 / Background</p>
-            <h2>Engineering interests.</h2>
+            <p className="eyebrow">02 / Technical background</p>
+            <h2>Technical expertise</h2>
           </div>
 
           <div>
             <p>
-              My interests span cloud-native infrastructure,
-              applied machine learning and software development.
-              I focus on building systems with reproducible
-              workflows, reliable implementations and clear
-              technical documentation.
+              My engineering interests combine cloud-native
+              infrastructure, applied machine learning, business
+              intelligence and software development. I focus on
+              reproducible workflows, reliable implementations
+              and clear technical documentation.
             </p>
 
             <div className="expertise">
-              <div>
-                <h3>Cloud &amp; Infrastructure</h3>
-                <p>Docker, Kubernetes, Terraform, CI/CD</p>
-              </div>
-              <div>
-                <h3>Machine Learning</h3>
-                <p>Python, Scikit-learn, MLflow, MLOps</p>
-              </div>
-              <div>
-                <h3>Software Engineering</h3>
-                <p>C++, Python, FastAPI, Git, automated testing</p>
-              </div>
+              {expertise.map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.technologies}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
+        <ProfessionalBackground />
+
         <section id="contact" className="contact-section">
-          <p className="eyebrow">03 / Contact</p>
+          <p className="eyebrow">07 / Contact</p>
           <h2>Let's connect.</h2>
+
           <p>
-            Explore my engineering work and connect through GitHub.
+            Open to professional connections and opportunities
+            in cloud engineering, machine learning, data analytics
+            and software development.
           </p>
-          <a href="https://github.com/1kab1">github.com/1kab1</a>
+
+          <div className="contact-links">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.github}>GitHub</a>
+          </div>
+
+          <p className="contact-location">{profile.location}</p>
         </section>
       </main>
 
       <footer>
-        <span>2026 / Personal engineering portfolio</span>
+        <span>2026 / {profile.name}</span>
         <a href="#">Back to top</a>
       </footer>
     </>
