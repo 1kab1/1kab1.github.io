@@ -1201,3 +1201,29 @@ nav {
 .hero-links {
   opacity: 1 !important;
 }
+
+/* Small-screen layout safeguards */
+@media (max-width: 480px) {
+  .hero-portrait {
+    max-width: 76%;
+  }
+
+  .hero {
+    overflow: clip;
+  }
+
+  .organization-brand {
+    min-width: 0;
+  }
+
+  .organization-brand p {
+    overflow-wrap: anywhere;
+  }
+
+  .case-copy,
+  .case-visual,
+  .editorial-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
