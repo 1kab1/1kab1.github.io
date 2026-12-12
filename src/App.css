@@ -716,3 +716,488 @@ nav {
 .case-architecture li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
 .case-architecture li:last-child { border-bottom: 0; }
 @media (max-width: 850px) { .case-overview, .case-details { grid-template-columns: 1fr; gap: 28px; } .case-reversed .case-copy, .case-reversed .case-visual { grid-column: auto; grid-row: auto; } .case-project { padding: 36px 0; } }
+
+/* Portfolio motion system */
+
+@keyframes portfolio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .hero .eyebrow {
+    animation: portfolio-enter 0.65s ease both;
+  }
+
+  .hero h1 {
+    animation: portfolio-enter 0.85s ease 0.1s both;
+  }
+
+  .hero-specialization {
+    animation: portfolio-enter 0.8s ease 0.2s both;
+  }
+
+  .hero-bottom {
+    animation: portfolio-enter 0.8s ease 0.3s both;
+  }
+
+  .motion-pending {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-pending.motion-visible,
+  .motion-pending:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .site-header nav a {
+    position: relative;
+  }
+
+  .site-header nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .site-header nav a:hover::after,
+  .site-header nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .case-visual img,
+  .evidence-gallery img {
+    transition: transform 0.45s ease;
+  }
+
+  .case-study[open] .case-study-content {
+    animation: portfolio-enter 0.4s ease both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-visual img:hover,
+  .evidence-gallery img:hover {
+    transform: scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Creative motion upgrade */
+
+@keyframes orbital-rotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes typography-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: clamp(180px, 24vw, 340px);
+    aspect-ratio: 1;
+    right: 0;
+    top: 65px;
+    border: 1px solid rgba(35, 72, 62, 0.18);
+    border-radius: 45% 55% 62% 38%;
+  }
+
+  .hero::after {
+    border-radius: 60% 40% 35% 65%;
+    transform: rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 {
+    animation: typography-reveal 1.2s
+      cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero::before {
+    animation: orbital-rotation 32s linear 1;
+  }
+
+  .hero::after {
+    animation: orbital-rotation 42s linear 1 reverse;
+  }
+
+  .case-visual {
+    overflow: hidden;
+  }
+
+  .case-project.motion-pending .case-visual {
+    clip-path: inset(0 0 0 12%);
+    transition: clip-path 1.2s
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .case-project.motion-visible .case-visual,
+  .case-project:focus-within .case-visual {
+    clip-path: inset(0);
+  }
+
+  .case-metrics > div {
+    transition: transform 0.35s ease;
+  }
+
+  .case-metrics > div:hover {
+    transform: translateY(-4px);
+  }
+}
+
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #23483e;
+  transform-origin: left;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+
+/* Editorial portrait */
+
+.hero::before,
+.hero::after {
+  display: none;
+}
+
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  width: min(76%, 290px);
+  aspect-ratio: 1;
+  margin: 20px auto 42px;
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-orbit {
+  position: absolute;
+  inset: -9%;
+  border: 1px solid rgba(35, 72, 62, 0.65);
+  pointer-events: none;
+}
+
+.orbit-one {
+  border-radius: 45% 55% 62% 38%;
+}
+
+.orbit-two {
+  border-radius: 60% 40% 35% 65%;
+  transform: rotate(45deg);
+  border-color: rgba(35, 72, 62, 0.35);
+}
+
+.portrait-orbit::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #23483e;
+  top: 10%;
+  right: 18%;
+}
+
+@media (min-width: 1000px) {
+  .hero-portrait {
+    position: absolute;
+    top: 85px;
+    right: 2%;
+    width: clamp(200px, 22vw, 320px);
+    margin: 0;
+  }
+
+  .hero h1 {
+    max-width: 72%;
+  }
+
+  .hero-specialization {
+    max-width: 65%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait {
+    animation: portfolio-enter 1.2s ease both;
+  }
+
+  .orbit-one {
+    animation: orbital-rotation 5s ease-out 1;
+  }
+
+  .orbit-two {
+    animation: orbital-rotation 5s ease-out 1 reverse;
+  }
+
+  .hero-portrait img {
+    transition: filter 0.5s ease;
+  }
+
+  .hero-portrait:hover img {
+    filter: contrast(1.06);
+  }
+}
+
+
+/* Refined editorial color palette */
+
+:root {
+  --sage: #a4b5a2;
+  --sand: #c4a77d;
+  --slate: #879eae;
+  --clay: #b98c7b;
+  --sage-wash: #e5ebe4;
+  --sand-wash: #f0e9dd;
+}
+
+/* Portrait accents */
+
+.orbit-one {
+  border-color: #456e59;
+}
+
+.orbit-two {
+  border-color: #c4a77d;
+}
+
+.orbit-one::after {
+  background: #456e59;
+}
+
+.orbit-two::after {
+  background: #b08a55;
+}
+
+/* Project-specific colors */
+
+.case-project {
+  --project-accent: #456e59;
+  --project-wash: #e5ebe4;
+}
+
+.case-project:nth-of-type(2) {
+  --project-accent: #526e85;
+  --project-wash: #e6ebf0;
+}
+
+.case-project:nth-of-type(3) {
+  --project-accent: #805e36;
+  --project-wash: #f0e9dd;
+}
+
+.case-project:nth-of-type(4) {
+  --project-accent: #426b69;
+  --project-wash: #e0ebe8;
+}
+
+.case-project:nth-of-type(5) {
+  --project-accent: #926453;
+  --project-wash: #efe4de;
+}
+
+.case-project .eyebrow {
+  color: var(--project-accent);
+}
+
+.case-project .case-metrics dt {
+  color: var(--project-accent);
+}
+
+.case-project .case-visual {
+  background-color: var(--project-wash);
+  border-top: 2px solid var(--project-accent);
+}
+
+.case-project .architecture-figure {
+  background-color: var(--project-wash);
+}
+
+.case-project .case-study summary {
+  color: var(--project-accent);
+}
+
+/* Soft section treatments */
+
+.about-section {
+  background-color: #e9ede6;
+  padding-inline: clamp(16px, 3vw, 42px);
+}
+
+.contact-section {
+  background-color: #eee8dd;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+
+/* Small editorial details */
+
+::selection {
+  background: #ccd9ca;
+  color: #23483e;
+}
+
+.wordmark span {
+  color: #a17b48;
+}
+
+.scroll-progress {
+  background: #456e59;
+}
+
+
+/* Organization logo integration */
+
+.organization-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 16px 0;
+}
+
+.organization-logo {
+  display: block;
+  width: 84px;
+  height: 68px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.organization-brand p {
+  margin: 0;
+  min-width: 0;
+}
+
+#education .organization-logo {
+  width: 96px;
+  height: 86px;
+}
+
+.credential .organization-logo {
+  width: 65px;
+  height: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .organization-logo {
+    transition: transform 0.35s ease;
+  }
+
+  .organization-brand:hover .organization-logo {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 480px) {
+  .organization-brand {
+    gap: 12px;
+  }
+
+  .organization-logo {
+    width: 60px;
+    height: 52px;
+  }
+
+  #education .organization-logo {
+    width: 68px;
+    height: 64px;
+  }
+}
+
+
+/* Accessible scroll animations */
+.motion-pending {
+  opacity: 1 !important;
+}
+
+.motion-pending:focus-within {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pending,
+  .motion-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Maintain readable text during hero animations */
+
+.hero > .eyebrow,
+.hero h1,
+.hero-specialization,
+.hero-bottom,
+.hero-bottom .intro,
+.hero-links {
+  opacity: 1 !important;
+}

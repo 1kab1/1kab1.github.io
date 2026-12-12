@@ -1,13 +1,18 @@
+import ScrollProgress from './components/ScrollProgress'
+import useScrollReveal from './hooks/useScrollReveal'
 import './App.css'
 import ProjectShowcase from './components/ProjectShowcase'
 import { profile, expertise } from './data/profile'
 import ProfessionalBackground from './components/ProfessionalBackground'
 
 function App() {
+  useScrollReveal()
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
 
+      <ScrollProgress />
       <header id="top" className="site-header">
         <a className="wordmark" href="#top" aria-label="Kabeer. Portfolio home">Kabeer<span>.</span></a>
         <nav aria-label="Main navigation">
@@ -21,6 +26,17 @@ function App() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero">
+<div className="hero-portrait">
+  <div className="portrait-orbit orbit-one" aria-hidden="true" />
+  <div className="portrait-orbit orbit-two" aria-hidden="true" />
+  <img
+    src="/images/portrait.webp"
+    alt="Portrait of Kabeer Altamash Mahboob"
+    width={720}
+    height={720}
+    fetchPriority="high"
+  />
+</div>
           <p className="eyebrow">
             Cloud / Machine Learning / Software Engineering
           </p>

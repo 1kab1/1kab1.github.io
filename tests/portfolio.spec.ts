@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const viewports = [
@@ -107,7 +107,11 @@ test('Project images load successfully', async ({ page }) => {
       })
     ).toBe(true)
 
-    await expect(image).toHaveAttribute('alt', /\S+/)
+    if (await image.evaluate(el => el.classList.contains('organization-logo'))) {
+      await expect(image).toHaveAttribute('alt', '')
+    } else {
+      await expect(image).toHaveAttribute('alt', /\S+/)
+    }
   }
 })
 

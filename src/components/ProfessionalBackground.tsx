@@ -1,4 +1,4 @@
-﻿import {
+import {
   experience,
   education,
   certifications,
@@ -21,7 +21,17 @@ export default function ProfessionalBackground() {
             <article className="experience-entry" key={job.company}>
               <p className="entry-date">{job.period}</p>
               <h3>{job.role}</h3>
-              <p className="entry-organization">{job.company}</p>
+              <div className="organization-brand">
+  {job.company.includes('RD Hotels') && (
+    <img
+      className="organization-logo"
+      src="/images/logos/rd-hotels.png"
+      alt=""
+      loading="lazy"
+    />
+  )}
+  <p className="entry-organization">{job.company}</p>
+</div>
               <p className="entry-location">{job.location}</p>
               <p className="entry-description">{job.description}</p>
 
@@ -45,7 +55,15 @@ export default function ProfessionalBackground() {
           <article className="experience-entry">
             <p className="entry-date">{education.period}</p>
             <h3>{education.degree}</h3>
-            <p className="entry-organization">{education.institution}</p>
+            <div className="organization-brand">
+  <img
+    className="organization-logo"
+    src="/images/logos/bme_logo.png"
+    alt=""
+    loading="lazy"
+  />
+  <p className="entry-organization">{education.institution}</p>
+</div>
             <p className="entry-location">{education.location}</p>
 
             <h4>Selected coursework</h4>
@@ -70,7 +88,15 @@ export default function ProfessionalBackground() {
             <article className="credential" key={certificate.name}>
               <div>
                 <h3>{certificate.name}</h3>
-                <p>{certificate.issuer}</p>
+                <div className="organization-brand">
+  <img
+    className="organization-logo"
+    src="/images/logos/aws-logo.png"
+    alt=""
+    loading="lazy"
+  />
+  <p>{certificate.issuer}</p>
+</div>
               </div>
               <span className="entry-date">{certificate.year}</span>
             </article>
@@ -89,7 +115,25 @@ export default function ProfessionalBackground() {
             <article className="experience-entry" key={item.organization}>
               <p className="entry-date">{item.period}</p>
               <h3>{item.role}</h3>
-              <p className="entry-organization">{item.organization}</p>
+              <div className="organization-brand">
+  {item.organization.includes('Google') && (
+    <img
+      className="organization-logo"
+      src="/images/logos/gdsc-logo.png"
+      alt=""
+      loading="lazy"
+    />
+  )}
+  {item.organization.includes('Mathematics') && (
+    <img
+      className="organization-logo"
+      src="/images/logos/bme_logo.png"
+      alt=""
+      loading="lazy"
+    />
+  )}
+  <p className="entry-organization">{item.organization}</p>
+</div>
               <p className="entry-description">{item.description}</p>
             </article>
           ))}
